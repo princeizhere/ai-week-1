@@ -61,4 +61,4 @@ Run `bash test-requests.sh` while the server is running.
 
 ## Screenshots
 
-_add screenshots of the responses here_
+See `sample-output.txt` for the full responses and server log from a real run. _add screenshots of the responses here_

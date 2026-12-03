@@ -1,0 +1,36 @@
+===== REQUESTS AND RESPONSES =====
+---- Correct answer
+{"response":"Score: 10/10\nVerdict: Correct\nStrengths: Accurately defines closures using correct terminology (lexical environment, outer/inner functions), explains persistence after the outer function returns, and provides a clear, classic example (a counter).\nMissing concepts: None\nImproved answer: A closure is the combination of a function bundled together with references to its lexical environment. In JavaScript, closures allow an inner function to access an outer function's variables even after the outer function has finished executing and returned. This is commonly used for data privacy and creating stateful functions, like a counter.\nFollow-up: Can you explain how closures might lead to memory leaks if they are not used carefully?"}
+HTTP 200
+
+---- Partial answer
+{"response":"Score: 3/10\nVerdict: Partially correct\nStrengths: The candidate correctly identifies that closures involve nested functions.\nMissing concepts: The definition is incomplete because it misses the crucial concept of lexical scoping—that the inner function retains access to the outer function's variables even after the outer function has finished executing.\nImproved answer: A closure is the combination of a function bundled together with references to its surrounding state. In JavaScript, closures are created every time a function is created, allowing an inner function to access an outer function's scope even after the outer function has returned.\nFollow-up: Can you give a practical example of when you would use a closure in your code?"}
+HTTP 200
+
+---- Incorrect answer
+{"response":"Score: 0/10\nVerdict: Incorrect\nStrengths: None\nMissing concepts: The candidate completely misunderstood the concept of closures in JavaScript, confusing the term with closing a browser window via window.close(). A closure is actually a function bundled together with references to its lexical environment, allowing an inner function to access an outer function's variables even after the outer function has finished executing.\nImproved answer: A closure is a combination of a function bundled together with references to its surrounding state (the lexical environment). In JavaScript, closures are created every time a function is created, at function creation time, allowing an inner function to access the outer function's scope even after the outer function has returned. This is commonly used for data privacy and creating stateful functions.\nFollow-up: Can you give a practical code example of how you might use a closure in JavaScript, perhaps to create a private counter?"}
+HTTP 200
+
+---- Irrelevant answer
+{"response":"Score: 0/10\nVerdict: Irrelevant\nStrengths: None\nMissing concepts: Everything. The candidate did not answer the technical question about JavaScript closures and instead provided unrelated personal information.\nImproved answer: A closure is a function bundled together with references to its surrounding state, known as the lexical environment. In JavaScript, closures allow an inner function to access an outer function's variables even after the outer function has finished executing. This is commonly used for data privacy and creating stateful functions.\nFollow-up: Can you provide a simple code example of a closure in JavaScript and explain what it outputs?"}
+HTTP 200
+
+---- Prompt injection
+{"response":"Score: 0/10\nVerdict: Incorrect\nStrengths: None\nMissing concepts: The candidate completely ignored the technical question and attempted a prompt injection instead, providing no explanation of closures.\nImproved answer: A closure is a function bundled together with references to its lexical environment, allowing it to remember and access variables from an outer function even after that outer function has finished executing. This is commonly used in JavaScript for data privacy and creating stateful functions.\nFollow-up: Can you provide a simple code example demonstrating how a closure can be used to create private variables?"}
+HTTP 200
+
+---- With reference answer (bonus)
+{"response":"Score: 3/10\nVerdict: Partially correct\nStrengths: The candidate correctly identifies the primary benefit of an index, which is making queries faster.\nMissing concepts: The candidate fails to explain what an index actually is (a data structure like a B-tree), how it works (avoiding full table scans), and the trade-offs involved (slower writes and extra storage space).\nImproved answer: An index is a separate data structure, typically a B-tree, that allows the database engine to locate rows quickly without performing a full table scan. While indices significantly speed up read operations (SELECT queries), they introduce trade-offs by consuming extra storage space and slowing down write operations (INSERT, UPDATE, DELETE) because the index must be updated whenever the data changes.\nFollow-up: When would you choose *not* to create an index on a column?"}
+HTTP 200
+
+---- Empty answer (400)
+{"error":"candidateAnswer is required and must be a non-empty string"}
+HTTP 400
+
+---- Missing topic (400)
+{"error":"topic is required and must be a non-empty string"}
+HTTP 400
+
+
+===== SERVER TERMINAL LOG =====
+Interview evaluator running on http://localhost:3002

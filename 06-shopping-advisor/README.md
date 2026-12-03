@@ -73,4 +73,4 @@ Check the terminal to see which tools ran for each request (`[tool executed] ...
 
 ## Screenshots
 
-_add response screenshots and terminal logs here_
+See `sample-output.txt` for the full responses and server log from a real run. _add response screenshots and terminal logs here_

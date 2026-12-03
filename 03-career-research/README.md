@@ -76,4 +76,4 @@ If the search fails, the agent tells the user it could not verify current requir
 
 ## Screenshots
 
-_add response screenshots and terminal logs here_
+See `sample-output.txt` for the full responses and server log from a real run. _add response screenshots and terminal logs here_

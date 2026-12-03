@@ -4,6 +4,7 @@
 URL=http://localhost:${PORT:-3003}/career/analyze
 
 send() {
+  sleep 10   # free Gemini tier only allows a few requests per minute
   echo "---- $1"
   curl -s -w "\nHTTP %{http_code}\n" -X POST "$URL" -H "Content-Type: application/json" -d "$2"
   echo

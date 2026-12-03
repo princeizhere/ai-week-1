@@ -3,6 +3,7 @@
 URL=http://localhost:${PORT:-3006}/shopping/chat
 
 send() {
+  sleep 10   # free Gemini tier only allows a few requests per minute
   echo "---- $1"
   curl -s -w "\nHTTP %{http_code}\n" -X POST "$URL" -H "Content-Type: application/json" -d "{\"prompt\":\"$1\"}"
   echo

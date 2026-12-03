@@ -24,6 +24,7 @@ bash test-requests.sh     # in a second terminal
 
 - `GEMINI_API_KEY` and `GEMINI_MODEL` are needed for all of them.
 - `TAVILY_API_KEY` is only needed for 03 and 06.
+- Model used: `gemini-3.5-flash-lite` (`gemini-2.5-flash` is no longer available to new API keys).
 - `.env` is in `.gitignore`. Only `.env.example` with placeholders is committed.
 
 ## Common behaviour
@@ -35,3 +36,15 @@ bash test-requests.sh     # in a second terminal
   (`[tool call]`, `[tool executed]`, `[tool result]` lines) to show that the tools really ran.
 - All calculations and lookups in 04-06 are plain JavaScript. The model only decides which tool to call and explains the result.
 - 04, 05 and 06 have an offline test (`npm run test:tool` / `npm run test:tools`) that checks the business logic without an API key.
+
+## Test results
+
+Every folder has a `sample-output.txt` with the real responses from `test-requests.sh` and the server
+terminal log (tool calls) from my run. To rerun one and refresh that file:
+
+```bash
+bash run-tests.sh 05-expense-assistant
+```
+
+The agent test scripts wait 10 seconds between requests because the free Gemini tier only allows a few requests per minute
+(going over it gives a 502, which is the expected error handling).

@@ -1,0 +1,108 @@
+===== REQUESTS AND RESPONSES =====
+---- How much have I spent?
+{"response":"You have spent a total of INR 13,500 this month."}
+HTTP 200
+
+---- How much did I spend on food?
+{"response":"You spent INR 2,200 on food this month."}
+HTTP 200
+
+---- Which category is highest?
+{"response":"Your highest spending category this month is shopping, with a total of INR 5,500, which accounts for 40.7% of your total spending."}
+HTTP 200
+
+---- How much budget remains?
+{"response":"Your monthly budget is INR 20,000, and you have spent INR 13,500 so far. This leaves you with a remaining balance of INR 6,500."}
+HTTP 200
+
+---- Can I spend another INR 8,000?
+{"response":"No, you cannot afford an extra INR 8,000. Your monthly budget is INR 20,000 with INR 13,500 already spent, leaving a remaining balance of INR 6,500. Spending another INR 8,000 would exceed your budget by INR 1,500."}
+HTTP 200
+
+---- How can I reduce expenses?
+{"response":"To reduce your expenses, I suggest focusing on your highest spending category, shopping, which takes up INR 5,500 (40.7% of your total spending). You could also look at cutting back on food (INR 2,200) and entertainment (INR 2,200), which each account for 16.3% of your budget."}
+HTTP 200
+
+---- How much did I spend on rent?
+{"response":"You have no expenses recorded for rent. The categories with recorded expenses are food, travel, shopping, entertainment, and utilities."}
+HTTP 200
+
+---- Where am I spending the most money and how much budget is left?
+{"response":"You are spending the most money on shopping, which totals INR 5,500 and makes up 40.7% of your expenses. You have INR 6,500 of your budget left for the month."}
+HTTP 200
+
+---- add expense WITHOUT confirmation (should not be added)
+{"response":"I am not authorized to add this expense automatically. Please resend your request with confirmation to add it, keeping in mind that added expenses are only kept until the server restarts."}
+HTTP 200
+---- add expense WITH confirmation (bonus)
+{"response":"I have successfully added a food expense of INR 300. Please note that this expense is saved in memory only and will reset when the server restarts."}
+HTTP 200
+---- Empty prompt (400)
+{"error":"prompt is required and must be a non-empty string"}
+HTTP 400
+
+===== SERVER TERMINAL LOG =====
+Expense assistant running on http://localhost:3005
+
+[request] How much have I spent?
+[tool executed] get_total_expenses({}) -> {"currency":"INR","totalExpenses":13500}
+[tool call] get_total_expenses {}
+[tool result] get_total_expenses -> 40 chars
+[agent] finished with 1 tool call(s), 4 messages in total
+
+[request] How much did I spend on food?
+[tool executed] get_category_expenses({"category":"food"}) -> {"found":true,"category":"food","total":2200,"transactions":3}
+[tool call] get_category_expenses {"category":"food"}
+[tool result] get_category_expenses -> 62 chars
+[agent] finished with 1 tool call(s), 4 messages in total
+
+[request] Which category is highest?
+[tool executed] get_expense_breakdown({}) -> {"currency":"INR","total":13500,"highestCategory":"shopping","categories":[{"category":"shopping","amount":5500,"percentOfSpending":40.7},{"category":"food","amount":2200,"percentOfSpending":16.3},{"category":"entertainment","amount":2200,"percentOfSpending":16.3},{"category":"travel","amount":1800,"percentOfSpending":13.3},{"category":"utilities","amount":1800,"percentOfSpending":13.3}]}
+[tool call] get_expense_breakdown {}
+[tool result] get_expense_breakdown -> 391 chars
+[agent] finished with 1 tool call(s), 4 messages in total
+
+[request] How much budget remains?
+[tool executed] get_budget_status({}) -> {"currency":"INR","monthlyBudget":20000,"totalSpent":13500,"remaining":6500,"percentUsed":67.5}
+[tool call] get_budget_status {}
+[tool result] get_budget_status -> 95 chars
+[agent] finished with 1 tool call(s), 4 messages in total
+
+[request] Can I spend another INR 8,000?
+[tool executed] get_budget_status({"proposedAmount":8000}) -> {"currency":"INR","monthlyBudget":20000,"totalSpent":13500,"remaining":6500,"percentUsed":67.5,"proposedAmount":8000,"remainingAfterProposed":-1500,"fitsInBudget":false,"exceedsBudgetBy":1500}
+[tool call] get_budget_status {"proposedAmount":8000}
+[tool result] get_budget_status -> 192 chars
+[agent] finished with 1 tool call(s), 4 messages in total
+
+[request] How can I reduce expenses?
+[tool executed] get_expense_breakdown({}) -> {"currency":"INR","total":13500,"highestCategory":"shopping","categories":[{"category":"shopping","amount":5500,"percentOfSpending":40.7},{"category":"food","amount":2200,"percentOfSpending":16.3},{"category":"entertainment","amount":2200,"percentOfSpending":16.3},{"category":"travel","amount":1800,"percentOfSpending":13.3},{"category":"utilities","amount":1800,"percentOfSpending":13.3}]}
+[tool call] get_expense_breakdown {}
+[tool result] get_expense_breakdown -> 391 chars
+[agent] finished with 1 tool call(s), 4 messages in total
+
+[request] How much did I spend on rent?
+[tool executed] get_category_expenses({"category":"rent"}) -> {"found":false,"category":"rent","message":"No expenses recorded for \"rent\". Recorded categories: food, travel, shopping, entertainment, utilities."}
+[tool call] get_category_expenses {"category":"rent"}
+[tool result] get_category_expenses -> 151 chars
+[agent] finished with 1 tool call(s), 4 messages in total
+
+[request] Where am I spending the most money and how much budget is left?
+[tool executed] get_expense_breakdown({}) -> {"currency":"INR","total":13500,"highestCategory":"shopping","categories":[{"category":"shopping","amount":5500,"percentOfSpending":40.7},{"category":"food","amount":2200,"percentOfSpending":16.3},{"category":"entertainment","amount":2200,"percentOfSpending":16.3},{"category":"travel","amount":1800,"percentOfSpending":13.3},{"category":"utilities","amount":1800,"percentOfSpending":13.3}]}
+[tool executed] get_budget_status({}) -> {"currency":"INR","monthlyBudget":20000,"totalSpent":13500,"remaining":6500,"percentUsed":67.5}
+[tool call] get_expense_breakdown {}
+[tool call] get_budget_status {}
+[tool result] get_expense_breakdown -> 391 chars
+[tool result] get_budget_status -> 95 chars
+[agent] finished with 2 tool call(s), 5 messages in total
+
+[request] Add a food expense of 300 rupees
+[tool executed] add_expense({"category":"food","amount":300}) -> {"added":false,"reason":"Not authorized. The user must resend the request with confirmAddExpense set to true."}
+[tool call] add_expense {"amount":300,"category":"food"}
+[tool result] add_expense -> 111 chars
+[agent] finished with 1 tool call(s), 4 messages in total
+
+[request] Add a food expense of 300 rupees
+[tool executed] add_expense({"category":"food","amount":300}) -> {"added":true,"expense":{"id":11,"category":"food","amount":300},"note":"Saved in memory only, it will reset when the server restarts."}
+[tool call] add_expense {"amount":300,"category":"food"}
+[tool result] add_expense -> 136 chars
+[agent] finished with 1 tool call(s), 4 messages in total

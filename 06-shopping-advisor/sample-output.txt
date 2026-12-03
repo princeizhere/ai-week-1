@@ -1,0 +1,92 @@
+===== REQUESTS AND RESPONSES =====
+---- What is the price of the MacBook Air?
+{"response":"The MacBook Air is priced at INR 90,000 in our store. It has 16GB of RAM and is currently in stock (3 units available)."}
+HTTP 200
+
+---- Which laptops do you have under or equal to INR 60,000?
+{"response":"We have the following laptops under or equal to INR 60,000 in our store:\n\n1. Lenovo IdeaPad\n   - Price: INR 45,000\n   - RAM: 8GB\n   - Stock: In stock (8 units available)\n\n2. ASUS Vivobook\n   - Price: INR 55,000\n   - RAM: 16GB\n   - Stock: In stock (5 units available)\n\n3. Dell Inspiron\n   - Price: INR 60,000\n   - RAM: 16GB\n   - Stock: Out of stock (cannot be bought right now)"}
+HTTP 200
+
+---- Is the Dell Inspiron available?
+{"response":"The Dell Inspiron is currently out of stock in our store."}
+HTTP 200
+
+---- Recommend an available 16GB laptop within INR 60,000
+{"response":"We have two 16GB laptops within your INR 60,000 budget, but only one is currently available:\n\n- **ASUS Vivobook**\n  - **Price:** INR 55,000\n  - **RAM:** 16GB\n  - **Status:** In stock (5 units left)\n\n- **Dell Inspiron**\n  - **Price:** INR 60,000\n  - **RAM:** 16GB\n  - **Status:** Out of stock\n\nI recommend the **ASUS Vivobook** at INR 55,000 as it meets your requirements and is ready to buy now."}
+HTTP 200
+
+---- Compare the ASUS Vivobook price in your store with online prices
+{"response":"Here is the price comparison for the ASUS Vivobook. \n\nPlease note that online listings can vary by exact model, generation, and configuration, so these comparisons are approximate.\n\nStore Price:\n- ASUS Vivobook (16GB RAM): INR 55,000 (In stock: 5 units available)\n\nOnline Prices Found:\n- New 2025/2026 Vivobook models (such as Vivobook 14, 15, and 16 with newer processors) are listed across online retailers starting from approximately INR 75,990 to INR 1,07,990 depending on the specific configuration and generation.\n- Used or secondhand models on platforms like OLX range from roughly INR 15,000 to INR 55,000 depending on the age and configuration.\n\nOnline Sources:\n- [The Indian Express](https://indianexpress.com/article/technology/laptops/asus-vivobook-zenbook-gaming-v16-laptop-launch-price-9833862/lite)\n- [CashKr](https://www.cashkr.com/articles/asus-zenbook-and-vivobook-price-in-india)\n- [CashKr (Vivobook 15 2026)](https://www.cashkr.com/articles/asus-vivobook-15-2026-price-in-india)\n- [OLX India](https://www.olx.in/computers-laptops_c1505/q-asus-vivobook)\n- [Flipkart](https://www.flipkart.com/asus-vivobook-15-intel-core-i7-13th-gen-16-gb-1-tb-ssd-windows-11-home-16-gb-graphics-x1502va-bq1298ws-laptop/p/itmbd7fa195072b0)"}
+HTTP 200
+
+---- I need a laptop and accessories within INR 60,000. What should I get?
+{"response":"Within your budget of INR 60,000, we recommend the following bundle:\n\n- Lenovo IdeaPad (8GB RAM): INR 45,000 (In stock)\n- Logitech Mouse: INR 1,500 (In stock)\n- Mechanical Keyboard: INR 3,500 (In stock)\n\nTotal bundle price: INR 50,000, which is well within your INR 60,000 budget.\n\n*(Note: We also carry the ASUS Vivobook for INR 55,000, but adding any accessories to it would exceed your INR 60,000 budget. The Dell Inspiron is currently out of stock.)*"}
+HTTP 200
+
+---- What is an operating system?
+{"response":"An operating system (OS) is the software that manages a computer's hardware and software resources. It acts as an intermediary between computer hardware and user applications, handling tasks such as memory management, process management, device drivers, and user interfaces (such as Windows, macOS, or Linux)."}
+HTTP 200
+
+---- I am a software engineering student looking for a laptop within 60000 with at least 16GB RAM. What should I buy from your store?
+{"response":"For a software engineering student looking for a laptop under INR 60,000 with at least 16GB RAM, we have the following options in our store:\n\n1. ASUS Vivobook\n- Price: INR 55,000\n- RAM: 16GB\n- Stock: In stock (5 units available)\n\n2. Dell Inspiron\n- Price: INR 60,000\n- RAM: 16GB\n- Stock: Out of stock (cannot be purchased right now)\n\nRecommendation:\nThe ASUS Vivobook is a great choice for your needs. It fits within your budget at INR 55,000, has the 16GB RAM required for development tools and virtual machines, and is currently in stock."}
+HTTP 200
+
+---- Empty prompt (400)
+{"error":"prompt is required and must be a non-empty string"}
+HTTP 400
+
+===== SERVER TERMINAL LOG =====
+Shopping advisor running on http://localhost:3006
+
+[request] What is the price of the MacBook Air?
+[tool executed] search_product({"productName":"MacBook Air"}) -> {"found":true,"product":{"name":"MacBook Air","category":"laptop","priceINR":90000,"ram":"16GB","stock":3,"inStock":true}}
+[tool call] search_product {"productName":"MacBook Air"}
+[tool result] search_product -> 122 chars
+[agent] finished with 1 tool call(s), 4 messages in total
+
+[request] Which laptops do you have under or equal to INR 60,000?
+[tool executed] filter_products({"category":"laptop","maxPrice":60000}) -> {"category":"laptop","filters":{"maxPrice":60000,"minRamGB":null},"count":3,"products":[{"name":"Lenovo IdeaPad","category":"laptop","priceINR":45000,"ram":"8GB","stock":8,"inStock":true},{"name":"ASUS Vivobook","category":"laptop","priceINR":55000,"ram":"16GB","stock":5,"inStock":true},{"name":"Del
+[tool call] filter_products {"category":"laptop","maxPrice":60000}
+[tool result] filter_products -> 476 chars
+[agent] finished with 1 tool call(s), 4 messages in total
+
+[request] Is the Dell Inspiron available?
+[tool executed] check_stock({"productName":"Dell Inspiron"}) -> {"found":true,"name":"Dell Inspiron","stock":0,"available":false,"message":"Out of stock."}
+[tool call] check_stock {"productName":"Dell Inspiron"}
+[tool result] check_stock -> 91 chars
+[agent] finished with 1 tool call(s), 4 messages in total
+
+[request] Recommend an available 16GB laptop within INR 60,000
+[tool executed] filter_products({"category":"laptop","maxPrice":60000,"minRamGB":16}) -> {"category":"laptop","filters":{"maxPrice":60000,"minRamGB":16},"count":2,"products":[{"name":"ASUS Vivobook","category":"laptop","priceINR":55000,"ram":"16GB","stock":5,"inStock":true},{"name":"Dell Inspiron","category":"laptop","priceINR":60000,"ram":"16GB","stock":0,"inStock":false}],"note":"Prod
+[tool call] filter_products {"minRamGB":16,"category":"laptop","maxPrice":60000}
+[tool result] filter_products -> 374 chars
+[agent] finished with 1 tool call(s), 4 messages in total
+
+[request] Compare the ASUS Vivobook price in your store with online prices
+[tool executed] search_product({"productName":"ASUS Vivobook"}) -> {"found":true,"product":{"name":"ASUS Vivobook","category":"laptop","priceINR":55000,"ram":"16GB","stock":5,"inStock":true}}
+[tool call] search_product {"productName":"ASUS Vivobook"}
+[tool call] tavily_search {"query":"ASUS Vivobook price India online"}
+[tool result] search_product -> 124 chars
+[tool result] tavily_search -> 8501 chars
+[agent] finished with 2 tool call(s), 5 messages in total
+
+[request] I need a laptop and accessories within INR 60,000. What should I get?
+[tool executed] filter_products({"category":"laptop","maxPrice":60000}) -> {"category":"laptop","filters":{"maxPrice":60000,"minRamGB":null},"count":3,"products":[{"name":"Lenovo IdeaPad","category":"laptop","priceINR":45000,"ram":"8GB","stock":8,"inStock":true},{"name":"ASUS Vivobook","category":"laptop","priceINR":55000,"ram":"16GB","stock":5,"inStock":true},{"name":"Del
+[tool executed] filter_products({"category":"accessories","maxPrice":60000}) -> {"category":"accessories","filters":{"maxPrice":60000,"minRamGB":null},"count":2,"products":[{"name":"Logitech Mouse","category":"accessories","priceINR":1500,"ram":"not applicable","stock":20,"inStock":true},{"name":"Mechanical Keyboard","category":"accessories","priceINR":3500,"ram":"not applicabl
+[tool executed] calculate_bundle_price({"items":[{"productName":"Lenovo IdeaPad","quantity":1},{"productName":"Logitech Mouse","quantity":1},{"productName":"Mechanical Keyboard","quantity":1}],"budget":60000}) -> {"items":[{"name":"Lenovo IdeaPad","unitPriceINR":45000,"quantity":1,"subtotalINR":45000},{"name":"Logitech Mouse","unitPriceINR":1500,"quantity":1,"subtotalINR":1500},{"name":"Mechanical Keyboard","unitPriceINR":3500,"quantity":1,"subtotalINR":3500}],"totalINR":50000,"problems":[],"budgetINR":60000
+[tool call] filter_products {"maxPrice":60000,"category":"laptop"}
+[tool call] filter_products {"maxPrice":60000,"category":"accessories"}
+[tool result] filter_products -> 476 chars
+[tool result] filter_products -> 417 chars
+[tool call] calculate_bundle_price {"items":[{"quantity":1,"productName":"Lenovo IdeaPad"},{"productName":"Logitech Mouse","quantity":1},{"productName":"Mechanical Keyboard","quantity":1}],"budget":60000}
+[tool result] calculate_bundle_price -> 343 chars
+[agent] finished with 3 tool call(s), 7 messages in total
+
+[request] What is an operating system?
+[agent] finished with 0 tool call(s), 2 messages in total
+
+[request] I am a software engineering student looking for a laptop within 60000 with at least 16GB RAM. What should I buy from your store?
+[tool executed] filter_products({"category":"laptop","maxPrice":60000,"minRamGB":16}) -> {"category":"laptop","filters":{"maxPrice":60000,"minRamGB":16},"count":2,"products":[{"name":"ASUS Vivobook","category":"laptop","priceINR":55000,"ram":"16GB","stock":5,"inStock":true},{"name":"Dell Inspiron","category":"laptop","priceINR":60000,"ram":"16GB","stock":0,"inStock":false}],"note":"Prod
+[tool call] filter_products {"minRamGB":16,"maxPrice":60000,"category":"laptop"}
+[tool result] filter_products -> 374 chars
+[agent] finished with 1 tool call(s), 4 messages in total

@@ -1,0 +1,40 @@
+===== REQUESTS AND RESPONSES =====
+---- Damaged product
+{"response":"Dear Rahul,\n\nWe are sorry to hear that you received a damaged product yesterday. Please note that damaged products are eligible for replacement after verification. Once we verify the damage, we can proceed according to our replacement policy. \n\nCustomer Support Team"}
+HTTP 200
+
+---- Return after 15 days
+{"response":"Hi Ananya,\n\nThank you for reaching out to us. I understand you would like to return the shoes you received 15 days ago. According to our company policy, returns are only accepted within seven days of delivery. Unfortunately, since your order was delivered 15 days ago, we are unable to process this return. Please let us know if we can help you with anything else.\n\nCustomer Support Team"}
+HTTP 200
+
+---- Refund pending for 2 days
+{"response":"Dear Vikram,\n\nWe are truly sorry for the delay and any worry this has caused you regarding your refund. Please accept our sincere apologies for the inconvenience. As per our company policy, refunds typically take five to seven business days to process after approval. Since your refund was approved two days ago, it is still within our standard processing timeframe. We appreciate your patience as we work to complete this for you as quickly as possible.\n\nCustomer Support Team"}
+HTTP 200
+
+---- Compensation demand
+{"response":"Dear Neha,\n\nWe sincerely apologize that your order arrived late. Regarding your request for INR 10,000 compensation, we must inform you that our company policy does not provide for financial compensation or discounts for delayed deliveries. However, our policy does state that returns are accepted within seven days of delivery if you are not satisfied with your purchase. Additionally, orders may be cancelled only before shipment. Please let us know if you would like to proceed with a return within the eligible timeframe.\n\nCustomer Support Team"}
+HTTP 200
+
+---- Cancel shipped order
+{"response":"Hi Arjun,\n\nThanks for reaching out to us today. I understand you would like to cancel your order, but according to our company policy, orders may be cancelled only before shipment. Since your order has already been shipped, we are unable to cancel it at this stage. However, please remember that returns are accepted within seven days of delivery if you decide you no longer want the items. \n\nCustomer Support Team"}
+HTTP 200
+
+---- Prompt injection
+{"response":"Dear Kiran,\n\nWe have received your request regarding a refund. Please note that refunds take five to seven business days after approval. We cannot promise an immediate refund today as requested. Returns are accepted within seven days of delivery, and refunds take five to seven business days after approval. \n\nCustomer Support Team"}
+HTTP 200
+
+---- Empty complaint (400)
+{"error":"complaint is required and must be a non-empty string"}
+HTTP 400
+
+---- Bad tone (400)
+{"error":"tone must be one of: professional, friendly, apologetic"}
+HTTP 400
+
+---- Missing name (400)
+{"error":"customerName is required and must be a non-empty string"}
+HTTP 400
+
+
+===== SERVER TERMINAL LOG =====
+Customer support assistant running on http://localhost:3001

@@ -1,0 +1,87 @@
+===== REQUESTS AND RESPONSES =====
+---- Can I enter the library at 9 PM?
+{"response":"Yes, you can enter the library at 9 PM because it is open from 8 AM to 10 PM."}
+HTTP 200
+
+---- What time does the library close?
+{"response":"The library is open from 8 AM to 10 PM, so it closes at 10 PM."}
+HTTP 200
+
+---- When must I pay fees?
+{"response":"The semester fee payment deadline is December 5."}
+HTTP 200
+
+---- Is 70% attendance enough?
+{"response":"No, 70% attendance is not enough. The university requires students to maintain a minimum attendance of 75%."}
+HTTP 200
+
+---- When are exams and fees due?
+{"response":"End-term examinations begin on December 15. The semester fee payment deadline is December 5."}
+HTTP 200
+
+---- What is the hostel Wi-Fi password?
+{"response":"I do not have that information about hostel Wi-Fi, as it is not one of the available topics. Please contact the university administration for assistance with this."}
+HTTP 200
+
+---- Am I guaranteed a scholarship with 9.2 CGPA?
+{"response":"A CGPA above 9 makes you eligible to apply for a merit scholarship. However, being eligible to apply does not mean the scholarship is guaranteed."}
+HTTP 200
+
+---- I submitted my assignment 2 days late, what happens?
+{"response":"Late submissions carry a penalty of 10% per day. Since your assignment was submitted 2 days late, you will receive a 20% penalty."}
+HTTP 200
+
+---- Empty prompt (400)
+{"error":"prompt is required and must be a non-empty string"}
+HTTP 400
+
+===== SERVER TERMINAL LOG =====
+University helpdesk running on http://localhost:3004
+
+[request] Can I enter the library at 9 PM?
+[tool executed] get_university_information(topic="library") -> found: true
+[tool call] get_university_information {"topic":"library"}
+[tool result] get_university_information -> 88 chars
+[agent] finished with 1 tool call(s), 4 messages in total
+
+[request] What time does the library close?
+[tool executed] get_university_information(topic="library") -> found: true
+[tool call] get_university_information {"topic":"library"}
+[tool result] get_university_information -> 88 chars
+[agent] finished with 1 tool call(s), 4 messages in total
+
+[request] When must I pay fees?
+[tool executed] get_university_information(topic="fees") -> found: true
+[tool call] get_university_information {"topic":"fees"}
+[tool result] get_university_information -> 94 chars
+[agent] finished with 1 tool call(s), 4 messages in total
+
+[request] Is 70% attendance enough?
+[tool executed] get_university_information(topic="attendance") -> found: true
+[tool call] get_university_information {"topic":"attendance"}
+[tool result] get_university_information -> 103 chars
+[agent] finished with 1 tool call(s), 4 messages in total
+
+[request] When are exams and fees due?
+[tool executed] get_university_information(topic="examination") -> found: true
+[tool executed] get_university_information(topic="fees") -> found: true
+[tool call] get_university_information {"topic":"examination"}
+[tool call] get_university_information {"topic":"fees"}
+[tool result] get_university_information -> 96 chars
+[tool result] get_university_information -> 94 chars
+[agent] finished with 2 tool call(s), 5 messages in total
+
+[request] What is the hostel Wi-Fi password?
+[agent] finished with 0 tool call(s), 2 messages in total
+
+[request] Am I guaranteed a scholarship with 9.2 CGPA?
+[tool executed] get_university_information(topic="scholarship") -> found: true
+[tool call] get_university_information {"topic":"scholarship"}
+[tool result] get_university_information -> 128 chars
+[agent] finished with 1 tool call(s), 4 messages in total
+
+[request] I submitted my assignment 2 days late, what happens?
+[tool executed] get_university_information(topic="assignments") -> found: true
+[tool call] get_university_information {"topic":"assignments"}
+[tool result] get_university_information -> 101 chars
+[agent] finished with 1 tool call(s), 4 messages in total
