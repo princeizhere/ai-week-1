@@ -37,10 +37,11 @@ bash test-requests.sh     # in a second terminal
 - All calculations and lookups in 04-06 are plain JavaScript. The model only decides which tool to call and explains the result.
 - 04, 05 and 06 have an offline test (`npm run test:tool` / `npm run test:tools`) that checks the business logic without an API key.
 
-## Test results
+## Test results and screenshots
 
 Every folder has a `sample-output.txt` with the real responses from `test-requests.sh` and the server
-terminal log (tool calls) from my run. To rerun one and refresh that file:
+terminal log (tool calls) from my run, and a `screenshots/` folder with real terminal screenshots
+(curl requests + server log) that are shown in that folder's README. To rerun one and refresh that file:
 
 ```bash
 bash run-tests.sh 05-expense-assistant

@@ -76,4 +76,41 @@ If the search fails, the agent tells the user it could not verify current requir
 
 ## Screenshots
 
-See `sample-output.txt` for the full responses and server log from a real run. _add response screenshots and terminal logs here_
+Real runs: the server started with `npm start` in one terminal and the requests sent with `curl` from another.
+Full text of every response is also in `sample-output.txt`.
+
+**1. Backend Developer, Node.js skills, India**
+
+![Backend Developer, Node.js skills, India](screenshots/requests-1.png)
+
+**2. Frontend Developer, React skills, Bengaluru**
+
+![Frontend Developer, React skills, Bengaluru](screenshots/requests-2.png)
+
+**3. AI Engineer with no AI skills (beginner-friendly plan)**
+
+![AI Engineer with no AI skills (beginner-friendly plan)](screenshots/requests-3.png)
+
+**4. Different location: Berlin, Germany**
+
+![Different location: Berlin, Germany](screenshots/requests-4.png)
+
+**5. Empty skills + weeksAvailable: 8 (bonus, 8-week roadmap)**
+
+![Empty skills + weeksAvailable: 8 (bonus, 8-week roadmap)](screenshots/requests-5.png)
+
+**6. Validation: missing targetRole, currentSkills not an array -> 400**
+
+![Validation: missing targetRole, currentSkills not an array -> 400](screenshots/requests-6.png)
+
+**7. Server terminal: a tavily_search call before every answer**
+
+![Server terminal: a tavily_search call before every answer](screenshots/server-log.png)
+
+**8. Search failure (TAVILY_API_KEY=invalid): the agent says it could not verify and gives no fake sources**
+
+![Search failure (TAVILY_API_KEY=invalid): the agent says it could not verify and gives no fake sources](screenshots/search-failure-requests-1.png)
+
+**9. Server terminal for the failure run: Tavily returns 401 Unauthorized**
+
+![Server terminal for the failure run: Tavily returns 401 Unauthorized](screenshots/search-failure-server-log.png)

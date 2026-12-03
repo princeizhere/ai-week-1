@@ -73,4 +73,29 @@ Check the terminal to see which tools ran for each request (`[tool executed] ...
 
 ## Screenshots
 
-See `sample-output.txt` for the full responses and server log from a real run. _add response screenshots and terminal logs here_
+Real runs: the server started with `npm start` in one terminal and the requests sent with `curl` from another.
+Full text of every response is also in `sample-output.txt`.
+
+**1. MacBook Air price, laptops up to INR 60,000 (Dell shown as out of stock), Dell availability**
+
+![MacBook Air price, laptops up to INR 60,000 (Dell shown as out of stock), Dell availability](screenshots/requests-1.png)
+
+**2. Server terminal: only store tools used, no web search**
+
+![Server terminal: only store tools used, no web search](screenshots/server-log-1.png)
+
+**3. Available 16GB laptop within 60,000 (ASUS Vivobook), online price comparison with sources**
+
+![Available 16GB laptop within 60,000 (ASUS Vivobook), online price comparison with sources](screenshots/requests-2.png)
+
+**4. Server terminal: search_product + tavily_search for the comparison**
+
+![Server terminal: search_product + tavily_search for the comparison](screenshots/server-log-2.png)
+
+**5. Laptop + accessories bundle within budget, general OS question, empty prompt -> 400**
+
+![Laptop + accessories bundle within budget, general OS question, empty prompt -> 400](screenshots/requests-3.png)
+
+**6. Server terminal: filter_products + calculate_bundle_price, and no tools for the OS question**
+
+![Server terminal: filter_products + calculate_bundle_price, and no tools for the OS question](screenshots/server-log-3.png)

@@ -83,4 +83,29 @@ The terminal shows each tool call with its input and output, e.g.
 
 ## Screenshots
 
-See `sample-output.txt` for the full responses and server log from a real run. _add response screenshots and terminal logs here_
+Real runs: the server started with `npm start` in one terminal and the requests sent with `curl` from another.
+Full text of every response is also in `sample-output.txt`.
+
+**1. Total spent, food total, highest category, remaining budget**
+
+![Total spent, food total, highest category, remaining budget](screenshots/requests-1.png)
+
+**2. Server terminal: tool calls with inputs and the exact JS results**
+
+![Server terminal: tool calls with inputs and the exact JS results](screenshots/server-log-1.png)
+
+**3. Extra INR 8,000 (exceeds by 1,500), saving suggestions, rent (not recorded), combined question**
+
+![Extra INR 8,000 (exceeds by 1,500), saving suggestions, rent (not recorded), combined question](screenshots/requests-2.png)
+
+**4. Server terminal: proposedAmount passed to get_budget_status, two tools for the combined question**
+
+![Server terminal: proposedAmount passed to get_budget_status, two tools for the combined question](screenshots/server-log-2.png)
+
+**5. Bonus add_expense without and with confirmAddExpense, empty prompt -> 400**
+
+![Bonus add_expense without and with confirmAddExpense, empty prompt -> 400](screenshots/requests-3.png)
+
+**6. Server terminal: add_expense refused, then added after confirmation**
+
+![Server terminal: add_expense refused, then added after confirmation](screenshots/server-log-3.png)

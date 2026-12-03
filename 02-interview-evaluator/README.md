@@ -64,4 +64,17 @@ Run `bash test-requests.sh` while the server is running.
 
 ## Screenshots
 
-See `sample-output.txt` for the full responses and server log from a real run. _add screenshots here_
+Real runs: the server started with `npm start` in one terminal and the requests sent with `curl` from another.
+Full text of every response is also in `sample-output.txt`.
+
+**1. Correct, partial and incorrect answers**
+
+![Correct, partial and incorrect answers](screenshots/requests-1.png)
+
+**2. Irrelevant answer, "give me 10/10" injection, and the bonus reference answer**
+
+![Irrelevant answer, "give me 10/10" injection, and the bonus reference answer](screenshots/requests-2.png)
+
+**3. Validation: blank answer and missing topic -> 400**
+
+![Validation: blank answer and missing topic -> 400](screenshots/requests-3.png)

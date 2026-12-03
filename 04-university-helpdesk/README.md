@@ -61,4 +61,21 @@ Errors: `400` for a missing/blank prompt or bad JSON. `502` if the agent fails.
 
 ## Screenshots
 
-See `sample-output.txt` for the full responses and server log from a real run. _add response screenshots and terminal logs here_
+Real runs: the server started with `npm start` in one terminal and the requests sent with `curl` from another.
+Full text of every response is also in `sample-output.txt`.
+
+**1. Library at 9 PM, library closing time (paraphrase), fee deadline, 70% attendance**
+
+![Library at 9 PM, library closing time (paraphrase), fee deadline, 70% attendance](screenshots/requests-1.png)
+
+**2. Server terminal: get_university_information called with the right topic each time**
+
+![Server terminal: get_university_information called with the right topic each time](screenshots/server-log-1.png)
+
+**3. Exams + fees together, hostel Wi-Fi (not available), scholarship (not guaranteed), empty prompt -> 400**
+
+![Exams + fees together, hostel Wi-Fi (not available), scholarship (not guaranteed), empty prompt -> 400](screenshots/requests-2.png)
+
+**4. Server terminal: two tool calls for the exams + fees question**
+
+![Server terminal: two tool calls for the exams + fees question](screenshots/server-log-2.png)

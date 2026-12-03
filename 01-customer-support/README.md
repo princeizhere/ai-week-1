@@ -61,4 +61,17 @@ Run `bash test-requests.sh` while the server is running.
 
 ## Screenshots
 
-See `sample-output.txt` for the full responses and server log from a real run. _add screenshots of the responses here_
+Real runs: the server started with `npm start` in one terminal and the requests sent with `curl` from another.
+Full text of every response is also in `sample-output.txt`.
+
+**1. Damaged product, return after 15 days, approved refund pending for 2 days**
+
+![Damaged product, return after 15 days, approved refund pending for 2 days](screenshots/requests-1.png)
+
+**2. INR 10,000 compensation demand (no promise), cancel a shipped order, prompt injection attempt**
+
+![INR 10,000 compensation demand (no promise), cancel a shipped order, prompt injection attempt](screenshots/requests-2.png)
+
+**3. Validation: blank complaint, unsupported tone, missing customerName -> 400**
+
+![Validation: blank complaint, unsupported tone, missing customerName -> 400](screenshots/requests-3.png)
